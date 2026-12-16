@@ -1,0 +1,32 @@
+# Local builds / backups / experiment outputs
+/backup/
+/dist/
+/_scratch/
+/debug.log
+/rgb_gui.py
+/实验成果/
+
+# Third-party proprietary software and local materials
+/窗台小圃光谱仪新软件/
+/窗台小圃光谱仪软件和资料/
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+
+# Vendored binary/runtime libraries (install Python dependencies separately)
+/MySoftware/part2/vendor/
+
+# Temporary live capture directories
+/MySoftware/part2/i2s_live_*/
+
+# Local camera cache, calibration backups and diagnostics
+/MySoftware/part2/camera_choice.json
+/MySoftware/user_config.before_calibration_*.json
+/packaging/perm_test.cs
+/packaging/*.log
+
+# General logs and temporary files
+*.log
+*.tmp
