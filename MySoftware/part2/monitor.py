@@ -77,7 +77,7 @@ LASERS = (
     ("G", 520.0, "#2e7d32"),
     ("B", 450.0, "#1565c0"),
 )
-LASER_HALF_WIDTH = 15.0      # 峰值搜索半宽（nm）；实测红/绿/蓝约 657/510/455
+LASER_HALF_WIDTH = 15.0      # 峰值搜索半宽（nm）；中心波长 650/520/450
 SCAN_INTERVAL = 0.08         # 后台扫描文件夹的间隔（秒）
 UI_INTERVAL = 0.02           # GUI 事件循环间隔（秒，约 50 FPS）
 SETTLE_RETRIES = 10          # 文件可能正在写入：最多重试次数

@@ -2,17 +2,23 @@
 
 三路 RGB 激光控制 + CIE 1931（2°）色度实时监测软件。
 
+GitHub 仓库：<https://github.com/Logan-168/RGB-Laser-Monitor>
+
 ## 功能
 
 - 通过 Arduino 串口控制 R/G/B 三路激光 PWM（0–255）；
 - 通过 USB-ZH 光谱仪相机采集光谱，实时计算 CIE 1931 的 X、Y、Z 与色度坐标 x、y；
 - 显示 CIE 1931 马蹄图、完整光谱曲线和 R/G/B 主峰；
-- 支持按名称自动寻找 USB-ZH 相机，不主动打开 vivo 虚拟摄像头；
+- 支持按名称自动寻找 USB-ZH 相机，不主动打开非目标虚拟摄像头；
 - 支持原始 IIR 光谱显示、曝光调节及过曝提示；
 - 支持点击谱峰、输入标准波长进行像素级波长校准；
 - 支持两种激光输出模式：
   - **直驱模式**：滑块值直接作为 PWM；
   - **人眼匹配模式**：滑块满量程按 R:G:B = 255:68:26 映射，用于混合到接近 D65 白点。
+
+本实验三支激光的中心波长约为 R=650 nm、G=520 nm、B=450 nm。人眼匹配模式的 255:68:26 是固定的
+PWM 映射，用于接近 D65 白点；它不等同于由 CIE 颜色匹配函数解出的光谱强度比，实际使用时应结合
+相机响应和激光功率进行验证或微调。
 
 ## 目录
 
@@ -66,7 +72,7 @@ python MySoftware/combined_monitor.py --source image2spectrum --mock --simulate
 
 ## 相机选择
 
-程序按 DirectShow 设备名优先选择 `USB-ZH`，只打开选中的相机，不主动探测 vivo 虚拟摄像头。成功选择的序号会写入数据目录的 `ui_settings.json`。
+程序按 DirectShow 设备名优先选择 `USB-ZH`，只打开选中的相机，不主动探测非目标虚拟摄像头。成功选择的序号会写入数据目录的 `ui_settings.json`。
 
 ## 波长校准
 
@@ -81,3 +87,7 @@ python MySoftware/combined_monitor.py --source image2spectrum --mock --simulate
 ## 打包
 
 `dist/`、`backup/` 和 `MySoftware/part2/vendor/` 不纳入 Git 仓库。Windows 安装包最大约 180 MB，超过 GitHub 普通单文件限制，本仓库不包含安装包；需要时可在 GitHub Releases 中单独上传。
+
+## 许可证
+
+本项目采用 MIT License，详见 [LICENSE](LICENSE)。
